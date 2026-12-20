@@ -40,7 +40,7 @@ def clean_lots(raw, owners):
 
     # 7. Reject impossible values: finished before it started
     negative = df['tat_days'] < 0
-    rejected_parts.append(df[negative].assign(reason='end date before startdate'))
+    rejected_parts.append(df[negative].assign(reason='end date before start date'))
     df = df[~negative].copy()
 
     # 8. Label each lot
